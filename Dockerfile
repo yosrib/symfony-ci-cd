@@ -82,6 +82,7 @@ COPY symfony/tests tests/
 RUN set -eux; \
     mkdir -p /var/www/symfony/var/cache /var/www/symfony/var/log; \
     composer dump-autoload --classmap-authoritative; \
+    composer install; \
     composer run-script post-install-cmd; \
     chmod +x bin/console; sync;
 

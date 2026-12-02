@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\SiteRepository;
+use Doctrine\ORM\Mapping\Column;
 use Doctrine\ORM\Mapping as ORM;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Annotation\Groups;
@@ -11,7 +12,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: SiteRepository::class)]
 class Site extends AbstractEntity
 {
-    #[Assert\NotBlank(groups: ['set'])]
+    #[Assert\Count(groups: ['set'])]
     #[Assert\Url(groups: ['set'])]
     #[Groups(['get', 'set'])]
     #[OA\Property(type: 'string')]
@@ -22,6 +23,7 @@ class Site extends AbstractEntity
     #[Groups(['get', 'set'])]
     #[OA\Property(type: 'string')]
     #[ORM\Column(type: 'string', length: 255)]
+    /** @Column(name="name", type="string") */
     private ?string $name = null;
 
     #[Groups(['get', 'set'])]
